@@ -64,7 +64,7 @@ public class BilateralLineSmoother : ILineSmoother
         var intensityMultiplier = 0.5f + (options.Intensity * 0.5f);
         var adaptiveRadius = (int)(baseRadius * intensityMultiplier);
 
-        return MathF.Min(adaptiveRadius, options.MaxRadius);
+        return (int)MathF.Min(adaptiveRadius, options.MaxRadius);
     }
 
     private void ExpandMaskAround(bool[,] mask, int centerX, int centerY, int radius, int width, int height)
@@ -143,7 +143,7 @@ public class BilateralLineSmoother : ILineSmoother
         // Base parameters from options
         var spatialSigma = options.Intensity * 2.0f;
         var intensitySigma = (1.0f - options.EdgePreservation) * 50.0f + 10.0f;
-        var kernelRadius = MathF.Min(options.MaxRadius, (int)(spatialSigma * 2));
+        var kernelRadius = (int)MathF.Min(options.MaxRadius, spatialSigma * 2);
 
         if (!options.UseAdaptiveSmoothing)
         {
@@ -178,7 +178,7 @@ public class BilateralLineSmoother : ILineSmoother
         {
             SpatialSigma = spatialSigma,
             IntensitySigma = intensitySigma,
-            KernelRadius = kernelRadius
+            KernelRadius = (int)kernelRadius
         };
     }
 
